@@ -1,15 +1,38 @@
-// EJERCICIO 29 - DERECK AMADOR - 20241031358
-//Menor elemento por columna: Encontrar el valor mínimo en cada columna de una matriz. 
+//Dereck Jaziel Amador Coello - 20241031358
+//Menor elemento por columna: Encontrar el valor minimo en cada columna de una matriz.
 
-int const max_col = 5;
-void minimoValColumna(int const matriz[][max_col], int fila, int columna, int minColumna[]){
-    for (int j = 0; j < max_col; j++){
-        int valMinimo = matriz[0][j];
-        for (int i = 1; i < fila; i++){
-            if (matriz[i][j] < valMinimo){
-                valMinimo = matriz[i][j];
-            }           
-        }
-        minColumna[j] = valMinimo;
+const int max_col = 5;
+
+struct MatrizConsulta {
+    const int (*datos)[max_col];
+    int filas;
+    int columnas;
+};
+
+struct CeldaColumna {
+    const MatrizConsulta* matriz;
+    int indiceColumna;
+};
+
+int obtenerMenor(int actual, int candidato) {
+    return (candidato < actual) ? candidato : actual;
+}
+
+int obtenerMinimoColumna(const CeldaColumna& celda) {
+    int col = celda.indiceColumna;
+    int valMinimo = celda.matriz->datos[0][col];
+    for (int i = 1; i < celda.matriz->filas; i++) {
+        valMinimo = obtenerMenor(valMinimo, celda.matriz->datos[i][col]);
+    }
+    return valMinimo;
+}
+
+void minimoValColumna(const MatrizConsulta& consulta, int minColumna[]) {
+    if (consulta.filas <= 0 || consulta.columnas <= 0 || consulta.columnas > max_col) {
+        return;
+    }
+    for (int j = 0; j < consulta.columnas; j++) {
+        CeldaColumna celda = {&consulta, j};
+        minColumna[j] = obtenerMinimoColumna(celda);
     }
 }

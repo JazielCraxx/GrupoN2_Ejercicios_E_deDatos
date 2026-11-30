@@ -1,6 +1,15 @@
-// EJERCICIO 06 - DERECK AMADOR - 20241031358
-//Perímetro de un círculo: Función que reciba el radio y retorne el perímetro usando π = 3.1416.
+//Dereck Jaziel Amador Coello - 20241031358
+// Perimetro de un circulo: Funcion que reciba el radio y retorne el perimetro usando Pi = 3.1416.
+
 const double Pi = 3.1416;
-double perimetroFunc(double rdio){
-    return 2 * Pi * rdio;;
+
+bool radioValido(double rdio) {
+    return rdio >= 0.0;
+}
+
+double perimetroFunc(double rdio) {
+    if (!radioValido(rdio)) {
+        return -1.0;
+    }
+    return 2.0 * Pi * rdio;
 }

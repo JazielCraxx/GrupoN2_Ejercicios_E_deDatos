@@ -1,6 +1,32 @@
 #pragma once
 #include <iostream>
+#include <string>
+#include <vector>
+#include <cmath>
 using namespace std;
+
+// LESTER RODAS - EJ 01
+double sumarDosNumeros(double numero, double numero2) {
+    return numero + numero2;
+}
+
+// LESTER RODAS - EJ 02
+double restarDosNumeros(double numero, double numero2) {
+    return numero2 - numero;
+}
+
+// FREDY ORELLANA - EJ 04
+double dividirDosNumeros(double num1, double num2) {
+    if (num2 == 0) {
+        return 0;
+    }
+    return num1 / num2;
+}
+
+// FREDY ORELLANA - EJ 05
+double calcularAreaTriangulo(double base, double altura) {
+    return (base * altura) / 2.0;
+}
 
 // DERECK AMADOR - EJ 06
 const double Pi = 3.1416;
@@ -14,6 +40,17 @@ double perimetroFunc(double rdio) {
         return -1.0;
     }
     return 2.0 * Pi * rdio;
+}
+
+// LESTER RODAS - EJ 07
+void convertirCelsiusAFahrenheit(double &celsius, double &fahrenheit) {
+    fahrenheit = (celsius * 1.8) + 32;
+}
+
+// FREDY ORELLANA - EJ 08
+double convertirDolaresALempiras(double dolares) {
+    const double Cambio = 25.00; 
+    return dolares * Cambio;
 }
 
 // DERECK AMADOR - EJ 09
@@ -33,6 +70,42 @@ unsigned long long factorialFunc(int num_fact, unsigned long long resultado) {
         resultado = multiplicarAcumulado(resultado, i);
     }
     return resultado;
+}
+
+// LESTER RODAS - EJ 10
+void sumadeprimeros(int &num, int suma=0) 
+{
+    for (int i=1;i<=num; i++) 
+    {
+      suma += i;
+      cout << "Sumando " << i << " = " << suma << endl;
+    }
+    num = suma;
+}
+
+// FREDY ORELLANA - EJ 11
+double promedioTresNumeros(double num1, double num2, double num3) {
+    return (num1 + num2 + num3) / 3;
+}
+
+// LESTER RODAS - EJ 13
+void menorDeTres(int &num1, int &num2, int &num3, int &menor) {
+    menor = num1; 
+    if (num2 < menor) {
+        menor = num2;
+    }
+    if (num3 < menor) {
+        menor = num3;
+    }
+}
+
+// FREDY ORELLANA - EJ 16
+double sumarElementosArreglo(const double arreglo[], int t) {
+    double suma = 0;
+    for (int i = 0; i < t; i++) {
+        suma += arreglo[i];
+    }
+    return suma;
 }
 
 // DERECK AMADOR - EJ 18
@@ -67,6 +140,15 @@ int arrMinFunc(const int ArrMinVal[], int tam) {
     return minVal;
 }
 
+// LESTER RODAS - EJ 20
+void invertirArreglo(int arr[], int n) {
+    for (int i = 0; i < n / 2; i++) {
+        int temp = arr[i];
+        arr[i] = arr[n - 1 - i];
+        arr[n - 1 - i] = temp;
+    }
+}
+
 // DERECK AMADOR - EJ 21 Y 22
 struct ArregloEnteros {
     const int* datos;
@@ -96,6 +178,54 @@ int contarElem(const ArregloEnteros& arreglo, int buscado) {
         contador += aporteSiCoincide(arreglo.datos[i], buscado);
     }
     return contador;
+}
+
+// FREDY ORELLANA - EJ 24
+const int MAX_MATRIZ_10 = 10;
+
+void multiplicarMatrices(const int A[][MAX_MATRIZ_10], const int B[][MAX_MATRIZ_10], int C[][MAX_MATRIZ_10], int fA, int cA, int cB) {
+    // Inicializar matriz resultado y calcular producto punto
+    for (int i = 0; i < fA; i++) {
+        for (int j = 0; j < cB; j++) {
+            C[i][j] = 0;
+            for (int k = 0; k < cA; k++) {
+                C[i][j] += A[i][k] * B[k][j];
+            }
+        }
+    }
+}
+
+// LESTER RODAS - EJ 25
+void transponerMatriz(const int matriz[][MAX_MATRIZ_10], int transpuesta[][MAX_MATRIZ_10], int filas, int columnas) {
+    for (int i = 0; i < filas; i++) 
+    {
+        for (int j = 0; j < columnas; j++) 
+        {
+            transpuesta[j][i] = matriz[i][j]; 
+        }
+    }
+}
+
+// FREDY ORELLANA - EJ 26
+const int FILAS_3 = 3;
+const int COLUMNAS_4 = 4;
+
+void mostrarMatriz26(int matriz[][COLUMNAS_4], int filas) {
+    cout << "Matriz ingresada:" << endl;
+    for (int i = 0; i < filas; i++) {
+        for (int j = 0; j < COLUMNAS_4; j++) {
+            cout << matriz[i][j] << " ";
+        }
+        cout << endl;
+    }
+}
+
+int sumarFila(int matriz[][COLUMNAS_4], int filaobjetivo) {
+    int suma = 0;
+    for (int j = 0; j < COLUMNAS_4; j++) {
+        suma += matriz[filaobjetivo][j];
+    }
+    return suma;
 }
 
 // DERECK AMADOR - EJ 27 Y 29
@@ -151,6 +281,63 @@ void minimoValColumna(const MatrizConsulta& consulta, int minColumna[]) {
     }
 }
 
+// LESTER RODAS - EJ 28
+void mayorPorFila(int matriz[][MAX_MATRIZ_10], int &filas, int &columnas) {
+    for (int i = 0; i < filas; i++) {
+        int mayor = matriz[i][0];
+        for (int j = 1; j < columnas; j++) {
+            if (matriz[i][j] > mayor) {
+                mayor = matriz[i][j];
+            }
+        }
+        cout << "Fila " << i << ": " << mayor << endl;
+    }
+}
+
+// FREDY ORELLANA - EJ 30
+void mostrarMatriz30(int matriz[][COLUMNAS_4], int filas) {
+    cout << "Matriz:" << endl;
+    for (int i = 0; i < filas; i++) {
+        for (int j = 0; j < COLUMNAS_4; j++) {
+            cout << matriz[i][j] << " ";
+        }
+        cout << endl;
+    }
+}
+
+void ordenarFila(int matriz[][COLUMNAS_4], int filaObj, int orden) {
+    for (int i = 0; i < COLUMNAS_4 - 1; i++) {
+        for (int j = 0; j < COLUMNAS_4 - 1 - i; j++) {
+            int intercambiar = 0;
+
+            if (orden == 1 && matriz[filaObj][j] > matriz[filaObj][j + 1]) {
+                intercambiar = 1;
+            } else if (orden == 2 && matriz[filaObj][j] < matriz[filaObj][j + 1]) {
+                intercambiar = 1;
+            }
+
+            if (intercambiar == 1) {
+                int temp = matriz[filaObj][j];
+                matriz[filaObj][j] = matriz[filaObj][j + 1];
+                matriz[filaObj][j + 1] = temp;
+            }
+        }
+    }
+}
+
+// LESTER RODAS - EJ 32
+void ordenarDescendenteBurbuja(int arr[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (arr[j] < arr[j + 1]) {
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+}
+
 // DERECK AMADOR - EJ 34
 struct SubArreglo {
     const int* datos;
@@ -182,6 +369,40 @@ void ordenarDesc(int arreglo[], int tam) {
             intercambiarEnteros(arreglo[i], arreglo[posMayor]);
         }
     }
+}
+
+// LESTER RODAS - EJ 36
+void ordenarDescendenteInsercion(int arr[], int n) {
+    for (int i = 1; i < n; i++) {
+        int key = arr[i];
+        int j = i - 1;
+        while (j >= 0 && arr[j] < key) {
+            arr[j + 1] = arr[j];
+            j--;
+        }
+        arr[j + 1] = key;
+    }
+}
+
+// FREDY ORELLANA - EJ 38
+const int MAX_CADENA_38 = 100;
+
+void concatenarCadenas(const char cad1[], const char cad2[], char resultado[]) {
+    int i = 0;
+    int j = 0;
+
+    while (cad1[i] != '\0' && i < MAX_CADENA_38 - 1) {
+        resultado[i] = cad1[i];
+        i++;
+    }
+
+    while (cad2[j] != '\0' && i < MAX_CADENA_38 - 1) {
+        resultado[i] = cad2[j];
+        i++;
+        j++;
+    }
+
+    resultado[i] = '\0';
 }
 
 // DERECK AMADOR - EJ 39, 42 Y 45
@@ -230,6 +451,88 @@ bool verificarPalindromo(const char cadena[]) {
     return true;
 }
 
+// LESTER RODAS - EJ 40
+void contarVocales(const string &cadena, int &contador) {
+    contador = 0; 
+    for (char c : cadena) {
+        c = tolower(c); 
+        if (c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u') {
+            contador++; 
+        }
+    }
+}
+
+// FREDY ORELLANA - EJ 41
+const int MAX_CADENA_41 = 150;
+
+int esVocal(char c) {
+    if (c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u' ||
+        c == 'A' || c == 'E' || c == 'I' || c == 'O' || c == 'U') {
+        return 1;
+    }
+    return 0;
+}
+
+int esLetra(char c) {
+    if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')) {
+        return 1;
+    }
+    return 0;
+}
+
+int contarConsonantes(const char cad[]) {
+    int contador = 0;
+    int i = 0;
+
+    while (cad[i] != '\0') {
+        if (esLetra(cad[i]) == 1 && esVocal(cad[i]) == 0) {
+            contador++;
+        }
+        i++;
+    }
+
+    return contador;
+}
+
+// LESTER RODAS - EJ 44
+void reemplazarSubcadena(string &cadena, const string &subcadena, const string &nuevaSubcadena) {
+    if (subcadena.empty()) {
+        return;
+    }
+    size_t pos = 0;
+    while ((pos = cadena.find(subcadena, pos)) != string::npos) {
+        cadena.replace(pos, subcadena.length(), nuevaSubcadena);
+        pos += nuevaSubcadena.length(); 
+    }
+}
+
+// FREDY ORELLANA - EJ 46
+const int max_texto = 80;
+
+struct Estudiante {
+    char nombre[max_texto];
+    char carnet[max_texto];
+    char carrera[max_texto];
+    double promedio;
+};
+
+void mostrarEstudiante(const Estudiante & est) {
+    cout << "--- Datos del estudiante ---" << endl;
+    cout << "Nombre:   " << est.nombre << endl;
+    cout << "Carnet:   " << est.carnet << endl;
+    cout << "Carrera:  " << est.carrera << endl;
+    cout << "Promedio: " << est.promedio << endl;
+}
+
+// FREDY ORELLANA - EJ 48
+void imprimirEstudiante(char nombre[], int edad, char carrera[], double promedio) {
+    cout << "Datos del estudiante:" << endl;
+    cout << "Nombre:" << nombre << endl;
+    cout << "Edad:" << edad << endl;
+    cout << "Carrera:" << carrera << endl;
+    cout << "Promedio:" << promedio << endl;
+}
+
 // DERECK AMADOR - EJ 49
 double sumarNotas(const double notas[], int cantidad) {
     double suma = 0.0;
@@ -244,6 +547,58 @@ double promedioNotas(const double notas[], int cantidad) {
         return 0.0;
     }
     return sumarNotas(notas, cantidad) / cantidad;
+}
+
+// FREDY ORELLANA - EJ 50
+int mejorEstudiante(char nombres[][60], double promedios[], int n) {
+    (void)nombres;
+    int indiceMayor = 0;
+    for (int i = 1; i < n; i++) {
+        if (promedios[i] > promedios[indiceMayor]) {
+            indiceMayor = i;
+        }
+    }
+    return indiceMayor;
+}
+
+// LESTER RODAS - EJ 52
+double calcularDistancia(double x1, double y1, double x2, double y2) {
+    double distancia = sqrt(pow(x2 - x1, 2) + pow(y2 - y1, 2));
+    return distancia;
+}
+
+// LESTER RODAS - EJ 53 Y 56
+struct LibroEditorial {
+    string titulo;
+    string autor;
+    string editorial;
+    int anioPublicacion;
+};
+
+vector<LibroEditorial> buscarLibrosPorAutor(const vector<LibroEditorial>& biblioteca, const string& autor) {
+    vector<LibroEditorial> librosEncontrados;
+    for (const auto& libro : biblioteca) {
+        if (libro.autor == autor) {
+            librosEncontrados.push_back(libro);
+        }
+    }
+    return librosEncontrados;
+}
+
+// FREDY ORELLANA - EJ 54
+struct LibroFredy {
+    char titulo[80];
+    char autor[60];
+    int anio;
+};
+
+void mostrarLibros54(const LibroFredy biblioteca[], int n) {
+    cout << "Libros registrados:" << endl;
+    for (int i = 0; i < n; i++) {
+        cout << i + 1 << ". " << biblioteca[i].titulo
+             << " - " << biblioteca[i].autor
+             << " (" << biblioteca[i].anio << ")" << endl;
+    }
 }
 
 // DERECK AMADOR - EJ 55
@@ -312,6 +667,34 @@ Fraccion sumaD2Fracciones(const Fraccion& fracc1, const Fraccion& fracc2) {
                                (fracc2.numerador * fracc1.denominador);
     sinSimplificar.denominador = fracc1.denominador * fracc2.denominador;
     return simplificarFraccion(sinSimplificar);
+}
+
+// FREDY ORELLANA - EJ 59
+int mcd(int a, int b) {
+    if (a < 0) a = -a;
+    if (b < 0) b = -b;
+    while (b != 0) {
+        int temp = b;
+        b = a % b;
+        a = temp;
+    }
+    return a;
+}
+
+void multiplicarFracciones(int num1, int den1, int num2, int den2, int &resNum, int &resDen) {
+    resNum = num1 * num2;
+    resDen = den1 * den2;
+
+    if (resDen < 0) {
+        resNum = -resNum;
+        resDen = -resDen;
+    }
+
+    int divisor = mcd(resNum, resDen);
+    if (divisor > 1) {
+        resNum = resNum / divisor;
+        resDen = resDen / divisor;
+    }
 }
 
 // DERECK AMADOR - EJ 61
@@ -453,6 +836,94 @@ void mostrarMenuPila() {
     } while (opcion != 0);
 }
 
+// LESTER RODAS - EJ 62
+const int MAX_SIZE_EJ62 = 10;
+
+struct PilaLester62 {
+    int elementos[MAX_SIZE_EJ62];
+    int tope;
+};
+
+bool pushLester62(PilaLester62* p, int elemento) {
+    if (p->tope == MAX_SIZE_EJ62 - 1) {
+        return false;
+    }
+
+    p->tope++;
+    p->elementos[p->tope] = elemento;
+
+    return true;
+}
+
+// FREDY ORELLANA - EJ 63
+const int MAX_PILA_63 = 10;
+
+int pop(int pila[], int &tope, int &error) {
+    if (tope < 0) {
+        error = 1;
+        return 0;
+    }
+    error = 0;
+    int valor = pila[tope];
+    tope--;
+    return valor;
+}
+
+// LESTER RODAS - EJ 65
+struct PilaLester65
+{
+    int *arreglo;
+    int tope;
+    int capacidad;
+
+    PilaLester65(int cap)
+    {
+        capacidad = cap;
+        arreglo = new int[capacidad];
+        tope = -1;
+    }
+
+    ~PilaLester65()
+    {
+        delete[] arreglo;
+    }
+
+    bool estaLlena()
+    {
+        return tope == capacidad - 1;
+    }
+
+    void push(int valor)
+    {
+        if (estaLlena())
+        {
+            cout << "La pila está llena. No se puede agregar el valor: " << valor << endl;
+            return;
+        }
+        arreglo[++tope] = valor;
+    }
+
+    void pop()
+    {
+        if (tope == -1)
+        {
+            cout << "La pila está vacía. No se puede eliminar ningún valor." << endl;
+            return;
+        }
+        tope--;
+    }
+
+    int peek()
+    {
+        if (tope == -1)
+        {
+            cout << "La pila está vacía. No hay elementos para mostrar." << endl;
+            return -1; // Valor de error
+        }
+        return arreglo[tope];
+    }
+};
+
 // DERECK AMADOR - EJ 66
 bool esSimboloApertura(char c) {
     return c == '(' || c == '[' || c == '{';
@@ -496,6 +967,84 @@ bool expresionBalanc(const char expresion[]) {
     }
     return pilaVacia(p);
 }
+
+// FREDY ORELLANA - EJ 68
+const int MAX_COLA_68 = 10;
+
+void encolar68(int cola[], int &frente, int &finalCola, int dato) {
+    if (finalCola >= MAX_COLA_68 - 1) {
+        cout << "La cola esta llena" << endl;
+    } else {
+        if (frente == -1) {
+            frente = 0;
+        }
+        finalCola++;
+        cola[finalCola] = dato;
+        cout << "Elemento agregado" << endl;
+    }
+}
+
+void desencolar68(int cola[], int &frente, int &finalCola) {
+    if (frente == -1 || frente > finalCola) {
+        cout << "La cola esta vacia" << endl;
+    } else {
+        cout << "Elemento eliminado:" << cola[frente] << endl;
+        frente++;
+        if (frente > finalCola) {
+            frente = -1;
+            finalCola = -1;
+        }
+    }
+}
+
+void mostrarCola68(const int cola[], int frente, int finalCola) {
+    if (frente == -1 || frente > finalCola) {
+        cout << "La cola esta vacia" << endl;
+    } else {
+        cout << "Cola (frente a final):";
+        for (int i = frente; i <= finalCola; i++) {
+            cout << cola[i] << " ";
+        }
+        cout << endl;
+    }
+}
+
+// LESTER RODAS - EJ 69
+struct ColaLester69
+{
+    int *arreglo;
+    int frente;
+    int final;
+    int capacidad;
+
+    ColaLester69(int cap)
+    {
+        capacidad = cap;
+        arreglo = new int[capacidad];
+        frente = 0;
+        final = -1;
+    }
+
+    ~ColaLester69()
+    {
+        delete[] arreglo;
+    }
+
+    bool estaLlena()
+    {
+        return final == capacidad - 1;
+    }
+
+    void verificar(int valor)
+    {
+        if (estaLlena())
+        {
+            cout << "La cola está llena. No se puede agregar el valor: " << valor << endl;
+            return;
+        }
+        arreglo[++final] = valor;
+    }
+};
 
 // DERECK AMADOR - EJ 70 Y 74
 const int MAX_COLA = 100;
@@ -692,4 +1241,59 @@ void mostrarMenuCola() {
                 break;
         }
     } while (opcion != 0);
+}
+
+// FREDY ORELLANA - EJ 72
+const int MAX_COLA_72 = 5;
+
+int colaLlena72(int finalCola, int maxCap) {
+    if (finalCola >= maxCap - 1) {
+        return 1;
+    }
+    return 0;
+}
+
+// FREDY ORELLANA - EJ 75
+const int MAX_COLA_75 = 5;
+
+void encolarCircular75(int cola[], int &frente, int &finalCola, int &cantidad, int dato) {
+    if (cantidad == MAX_COLA_75) {
+        cout << "La cola esta llena" << endl;
+    } else {
+        if (frente == -1) {
+            frente = 0;
+        }
+        finalCola = (finalCola + 1) % MAX_COLA_75;
+        cola[finalCola] = dato;
+        cantidad++;
+        cout << "Elemento agregado" << endl;
+    }
+}
+
+void desencolarCircular75(int cola[], int &frente, int &finalCola, int &cantidad) {
+    if (cantidad == 0) {
+        cout << "La cola esta vacia" << endl;
+    } else {
+        cout << "Elemento eliminado:" << cola[frente] << endl;
+        frente = (frente + 1) % MAX_COLA_75;
+        cantidad--;
+        if (cantidad == 0) {
+            frente = -1;
+            finalCola = -1;
+        }
+    }
+}
+
+void mostrarColaCircular75(const int cola[], int frente, int cantidad) {
+    if (cantidad == 0) {
+        cout << "La cola esta vacia" << endl;
+    } else {
+        cout << "Cola:";
+        int idx = frente;
+        for (int i = 0; i < cantidad; i++) {
+            cout << cola[idx] << " ";
+            idx = (idx + 1) % MAX_COLA_75;
+        }
+        cout << endl;
+    }
 }

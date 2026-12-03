@@ -146,6 +146,14 @@ void ej02() {
     cout << "la resta de los dos numeros es: " << numero2 << " " << " - " << " " << numero << " = " << restarDosNumeros(numero, numero2) << endl;
 }
 
+// EJ 03
+void ej03() {
+    cout << "\nEjercicio 03." << endl;
+    double a = leerDoubleValidado("Ingrese el primer numero para multiplicar: ");
+    double b = leerDoubleValidado("Ingrese el segundo numero para multiplicar: ");
+    cout << "El producto de " << a << " * " << b << " = " << multiplicarDosNumeros(a, b) << endl;
+}
+
 // EJ 04
 void ej04() {
     cout << "\nEjercicio 04." << endl;
@@ -239,6 +247,15 @@ void ej11() {
     cout << "El promedio de los tres numeros es: " << promedio << endl;
 }
 
+// EJ 12
+void ej12() {
+    cout << "\nEjercicio 12." << endl;
+    double x = leerDoubleValidado("Ingrese el primer numero: ");
+    double y = leerDoubleValidado("Ingrese el segundo numero: ");
+    double z = leerDoubleValidado("Ingrese el tercer numero: ");
+    cout << "El mayor de los tres numeros es: " << mayorDeTresNumeros(x, y, z) << endl;
+}
+
 // EJ 13
 void ej13() {
     cout << "\nEjercicio 13." << endl;
@@ -248,6 +265,20 @@ void ej13() {
     int menor = 0;
     menorDeTres(num1, num2, num3, menor);
     cout << "El menor de los tres numeros es: " << menor << endl;
+}
+
+// EJ 14
+void ej14() {
+    cout << "\nEjercicio 14." << endl;
+    int n = leerEnteroValidado("Ingrese un numero entero: ");
+    cout << "El numero " << n << " es: " << parOImpar(n) << endl;
+}
+
+// EJ 15
+void ej15() {
+    cout << "\nEjercicio 15." << endl;
+    double n = leerDoubleValidado("Ingrese un numero: ");
+    cout << "Clasificacion del numero: " << clasificarNumero(n) << endl;
 }
 
 // EJ 16
@@ -260,6 +291,18 @@ void ej16() {
         arreglo[i] = leerDoubleValidado("");
     }
     cout << "La suma de todos los elementos es: " << sumarElementosArreglo(arreglo, t) << endl;
+}
+
+// EJ 17
+void ej17() {
+    cout << "\nEjercicio 17." << endl;
+    int n = leerEnteroValidadoRango("Cuantos elementos desea ingresar? (1 - 100): ", 1, 100);
+    double datos[100];
+    for (int i = 0; i < n; i++) {
+        cout << "Elemento " << i + 1 << ": ";
+        datos[i] = leerDoubleValidado("");
+    }
+    cout << "El promedio de los elementos es: " << promedioArreglo(datos, n) << endl;
 }
 
 // EJ 18
@@ -342,6 +385,42 @@ void ej22() {
         cout << "El elemento: " << buscado << " Aparece: " << freq << " veces" << endl;
     } else {
         cout << "Elemento no aparece ninguna vez." << endl;
+    }
+}
+
+// EJ 23
+void ej23() {
+    cout << "\nEjercicio 23." << endl;
+    int filas = leerEnteroValidadoRango("Ingrese el numero de filas de las matrices (1 - 10): ", 1, MAX_MATRIZ_10);
+    int cols = leerEnteroValidadoRango("Ingrese el numero de columnas de las matrices (1 - 10): ", 1, MAX_MATRIZ_10);
+
+    vector<vector<double>> A(filas, vector<double>(cols, 0.0));
+    vector<vector<double>> B(filas, vector<double>(cols, 0.0));
+
+    cout << "--- Ingrese elementos de Matriz A ---" << endl;
+    for (int i = 0; i < filas; i++) {
+        for (int j = 0; j < cols; j++) {
+            cout << "A[" << i << "][" << j << "]: ";
+            A[i][j] = leerDoubleValidado("");
+        }
+    }
+
+    cout << "--- Ingrese elementos de Matriz B ---" << endl;
+    for (int i = 0; i < filas; i++) {
+        for (int j = 0; j < cols; j++) {
+            cout << "B[" << i << "][" << j << "]: ";
+            B[i][j] = leerDoubleValidado("");
+        }
+    }
+
+    vector<vector<double>> C = sumarMatrices(A, B);
+
+    cout << "--- Matriz Resultante C (A + B) ---" << endl;
+    for (const auto& fila : C) {
+        for (double val : fila) {
+            cout << val << " ";
+        }
+        cout << endl;
     }
 }
 
@@ -527,6 +606,23 @@ void ej30() {
     mostrarMatriz30(matriz, FILAS_3);
 }
 
+// EJ 31
+void ej31() {
+    cout << "\nEjercicio 31." << endl;
+    int n = leerEnteroValidadoRango("Ingrese el tamano del arreglo (1 - 100): ", 1, 100);
+    int arr[100];
+    cout << "Ingrese los elementos del arreglo: " << endl;
+    for (int i = 0; i < n; i++) {
+        arr[i] = leerEnteroValidado("");
+    }
+    ordenarBurbuja(arr, n);
+    cout << "Arreglo ordenado de forma ascendente: " << endl;
+    for (int i = 0; i < n; i++) {
+        cout << arr[i] << " ";
+    }
+    cout << endl;
+}
+
 // EJ 32
 void ej32() {
     cout << "\nEjercicio 32." << endl;
@@ -538,6 +634,23 @@ void ej32() {
     }
     ordenarDescendenteBurbuja(arr, n);
     cout << "Arreglo ordenado de forma descendente: " << endl;
+    for (int i = 0; i < n; i++) {
+        cout << arr[i] << " ";
+    }
+    cout << endl;
+}
+
+// EJ 33
+void ej33() {
+    cout << "\nEjercicio 33." << endl;
+    int n = leerEnteroValidadoRango("Ingrese el tamano del arreglo (1 - 100): ", 1, 100);
+    int arr[100];
+    cout << "Ingrese los elementos del arreglo: " << endl;
+    for (int i = 0; i < n; i++) {
+        arr[i] = leerEnteroValidado("");
+    }
+    ordenarSeleccion(arr, n);
+    cout << "Arreglo ordenado de forma ascendente: " << endl;
     for (int i = 0; i < n; i++) {
         cout << arr[i] << " ";
     }
@@ -570,6 +683,23 @@ void ej34() {
     cout << endl;
 }
 
+// EJ 35
+void ej35() {
+    cout << "\nEjercicio 35." << endl;
+    int n = leerEnteroValidadoRango("Ingrese el tamano del arreglo (1 - 100): ", 1, 100);
+    int arr[100];
+    cout << "Ingrese los elementos del arreglo: " << endl;
+    for (int i = 0; i < n; i++) {
+        arr[i] = leerEnteroValidado("");
+    }
+    ordenarInsercion(arr, n);
+    cout << "Arreglo ordenado de forma ascendente: " << endl;
+    for (int i = 0; i < n; i++) {
+        cout << arr[i] << " ";
+    }
+    cout << endl;
+}
+
 // EJ 36
 void ej36() {
     cout << "\nEjercicio 36." << endl;
@@ -585,6 +715,25 @@ void ej36() {
         cout << arr[i] << " ";
     }
     cout << endl;
+}
+
+// EJ 37
+void ej37() {
+    cout << "\nEjercicio 37." << endl;
+    int n = leerEnteroValidadoRango("Ingrese el tamano del arreglo ordenado (1 - 100): ", 1, 100);
+    int arr[100];
+    cout << "Ingrese los elementos en orden ascendente:" << endl;
+    for (int i = 0; i < n; i++) {
+        cout << "Elemento [" << i << "]: ";
+        arr[i] = leerEnteroValidado("");
+    }
+    int objetivo = leerEnteroValidado("Ingrese el elemento a buscar: ");
+    int pos = busquedaBinaria(arr, n, objetivo);
+    if (pos != -1) {
+        cout << "Elemento encontrado en la posicion: " << pos << endl;
+    } else {
+        cout << "Elemento no encontrado." << endl;
+    }
 }
 
 // EJ 38
@@ -656,6 +805,13 @@ void ej42() {
     }
 }
 
+// EJ 43
+void ej43() {
+    cout << "\nEjercicio 43." << endl;
+    string texto = leerStringNoVacio("Ingrese una cadena de texto: ");
+    cout << "Cadena sin espacios: " << eliminarEspacios(texto) << endl;
+}
+
 // EJ 44
 void ej44() {
     cout << "\nEjercicio 44." << endl;
@@ -703,6 +859,28 @@ void ej46() {
         alumno.promedio = leerDoubleValidado("Ingrese el promedio: ");
     }
     mostrarEstudiante(alumno);
+}
+
+// EJ 47
+void ej47() {
+    cout << "\nEjercicio 47." << endl;
+    int n = leerEnteroValidadoRango("Cuantos estudiantes desea registrar? (1 - 50): ", 1, 50);
+    EstudianteAllan47 estudiantes[50];
+    for (int i = 0; i < n; i++) {
+        cout << "--- Estudiante " << i + 1 << " ---" << endl;
+        estudiantes[i].nombre = leerStringNoVacio("Nombre: ");
+        estudiantes[i].cuenta = leerStringNoVacio("Cuenta: ");
+        estudiantes[i].promedio = leerDoubleValidado("Promedio: ");
+        while (estudiantes[i].promedio < 0.0 || estudiantes[i].promedio > 100.0) {
+            cout << "Entrada invalida. Intente nuevamente." << endl;
+            estudiantes[i].promedio = leerDoubleValidado("Promedio: ");
+        }
+    }
+    cout << "\nEstudiantes registrados:" << endl;
+    for (int i = 0; i < n; i++) {
+        cout << estudiantes[i].nombre << " (" << estudiantes[i].cuenta << "): "
+             << estudiantes[i].promedio << endl;
+    }
 }
 
 // EJ 48
@@ -767,6 +945,15 @@ void ej50() {
     cout << "Estudiante con mayor promedio:" << endl;
     cout << "Nombre:   " << nombres[posMejor] << endl;
     cout << "Promedio: " << promedios[posMejor] << endl;
+}
+
+// EJ 51
+void ej51() {
+    cout << "\nEjercicio 51." << endl;
+    Punto2D p1;
+    p1.x = leerDoubleValidado("Ingrese la coordenada x del punto: ");
+    p1.y = leerDoubleValidado("Ingrese la coordenada y del punto: ");
+    cout << "Punto 2D registrado: (" << p1.x << ", " << p1.y << ")" << endl;
 }
 
 // EJ 52
@@ -872,6 +1059,19 @@ void ej56() {
     }
 }
 
+// EJ 57
+void ej57() {
+    cout << "\nEjercicio 57." << endl;
+    FraccionAllan57 f1;
+    f1.numerador = leerEnteroValidado("Ingrese el numerador de la fraccion: ");
+    f1.denominador = leerEnteroValidado("Ingrese el denominador de la fraccion: ");
+    while (f1.denominador == 0) {
+        cout << "El denominador no puede ser cero." << endl;
+        f1.denominador = leerEnteroValidado("Ingrese el denominador de la fraccion: ");
+    }
+    cout << "Fraccion registrada: " << f1.numerador << "/" << f1.denominador << endl;
+}
+
 // EJ 58
 void ej58() {
     Fraccion f1, f2;
@@ -912,6 +1112,20 @@ void ej59() {
 
     cout << "El resultado simplificado de la multiplicacion es: "
          << resNum << "/" << resDen << endl;
+}
+
+// EJ 60
+void ej60() {
+    cout << "\nEjercicio 60." << endl;
+    FraccionAllan60 f;
+    f.numerador = leerEnteroValidado("Ingrese el numerador de la fraccion: ");
+    f.denominador = leerEnteroValidado("Ingrese el denominador de la fraccion: ");
+    while (f.denominador == 0) {
+        cout << "El denominador no puede ser cero." << endl;
+        f.denominador = leerEnteroValidado("Ingrese el denominador de la fraccion: ");
+    }
+    FraccionAllan60 res = simplificarFraccion60(f);
+    cout << "Fraccion simplificada: " << res.numerador << "/" << res.denominador << endl;
 }
 
 // EJ 61
@@ -962,6 +1176,20 @@ void ej63() {
     }
 }
 
+// EJ 64
+void ej64() {
+    cout << "\nEjercicio 64." << endl;
+    stack<int> miPila;
+    cout << "Pila inicial vacia?: " << boolalpha << pilaEstaVacia(miPila) << noboolalpha << endl;
+    int n = leerEnteroValidadoRango("Cuantos elementos desea apilar para verificar? (0 - 50): ", 0, 50);
+    for (int i = 0; i < n; i++) {
+        cout << "Elemento " << i + 1 << ": ";
+        int val = leerEnteroValidado("");
+        miPila.push(val);
+    }
+    cout << "Pila actual vacia?: " << boolalpha << pilaEstaVacia(miPila) << noboolalpha << endl;
+}
+
 // EJ 65
 void ej65() {
     cout << "\nEjercicio 65." << endl;
@@ -997,6 +1225,13 @@ void ej66() {
     } else {
         cout << "La expresion no esta balanceada." << endl;
     }
+}
+
+// EJ 67
+void ej67() {
+    cout << "\nEjercicio 67." << endl;
+    string infijo = leerStringNoVacio("Ingrese la expresion infija (ej. (A + B) * C): ");
+    cout << "Expresion postfija: " << infijoAPostfijo(infijo) << endl;
 }
 
 // EJ 68
@@ -1045,6 +1280,20 @@ void ej69() {
 void ej70() {
     mostrarMenuCola();
     limpiarEntrada();
+}
+
+// EJ 71
+void ej71() {
+    cout << "\nEjercicio 71." << endl;
+    queue<int> miCola;
+    cout << "Cola inicial vacia?: " << boolalpha << colaEstaVacia(miCola) << noboolalpha << endl;
+    int n = leerEnteroValidadoRango("Cuantos elementos desea encolar para verificar? (0 - 50): ", 0, 50);
+    for (int i = 0; i < n; i++) {
+        cout << "Elemento " << i + 1 << ": ";
+        int val = leerEnteroValidado("");
+        miCola.push(val);
+    }
+    cout << "Cola actual vacia?: " << boolalpha << colaEstaVacia(miCola) << noboolalpha << endl;
 }
 
 // EJ 72
@@ -1231,6 +1480,7 @@ int main() {
     const Ejercicio ejercicios[] = {
         {1, ej01},
         {2, ej02},
+        {3, ej03},
         {4, ej04},
         {5, ej05},
         {6, ej06},
@@ -1239,13 +1489,18 @@ int main() {
         {9, ej09},
         {10, ej10},
         {11, ej11},
+        {12, ej12},
         {13, ej13},
+        {14, ej14},
+        {15, ej15},
         {16, ej16},
+        {17, ej17},
         {18, ej18},
         {19, ej19},
         {20, ej20},
         {21, ej21},
         {22, ej22},
+        {23, ej23},
         {24, ej24},
         {25, ej25},
         {26, ej26},
@@ -1253,35 +1508,47 @@ int main() {
         {28, ej28},
         {29, ej29},
         {30, ej30},
+        {31, ej31},
         {32, ej32},
+        {33, ej33},
         {34, ej34},
+        {35, ej35},
         {36, ej36},
+        {37, ej37},
         {38, ej38},
         {39, ej39},
         {40, ej40},
         {41, ej41},
         {42, ej42},
+        {43, ej43},
         {44, ej44},
         {45, ej45},
         {46, ej46},
+        {47, ej47},
         {48, ej48},
         {49, ej49},
         {50, ej50},
+        {51, ej51},
         {52, ej52},
         {53, ej53},
         {54, ej54},
         {55, ej55},
         {56, ej56},
+        {57, ej57},
         {58, ej58},
         {59, ej59},
+        {60, ej60},
         {61, ej61},
         {62, ej62},
         {63, ej63},
+        {64, ej64},
         {65, ej65},
         {66, ej66},
+        {67, ej67},
         {68, ej68},
         {69, ej69},
         {70, ej70},
+        {71, ej71},
         {72, ej72},
         {74, ej74},
         {75, ej75}

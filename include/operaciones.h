@@ -3,6 +3,9 @@
 #include <string>
 #include <vector>
 #include <cmath>
+#include <stack>
+#include <queue>
+#include <cctype>
 using namespace std;
 
 // LESTER RODAS - EJ 01
@@ -13,6 +16,11 @@ double sumarDosNumeros(double numero, double numero2) {
 // LESTER RODAS - EJ 02
 double restarDosNumeros(double numero, double numero2) {
     return numero2 - numero;
+}
+
+// ALLAN VALLADARES - EJ 03
+double multiplicarDosNumeros(double num1, double num2) {
+    return num1 * num2;
 }
 
 // FREDY ORELLANA - EJ 04
@@ -88,6 +96,14 @@ double promedioTresNumeros(double num1, double num2, double num3) {
     return (num1 + num2 + num3) / 3;
 }
 
+// ALLAN VALLADARES - EJ 12
+double mayorDeTresNumeros(double a, double b, double c) {
+    double mayor = a;
+    if (b > mayor) mayor = b;
+    if (c > mayor) mayor = c;
+    return mayor;
+}
+
 // LESTER RODAS - EJ 13
 void menorDeTres(int &num1, int &num2, int &num3, int &menor) {
     menor = num1; 
@@ -99,6 +115,21 @@ void menorDeTres(int &num1, int &num2, int &num3, int &menor) {
     }
 }
 
+// ALLAN VALLADARES - EJ 14
+string parOImpar(int numero) {
+    if (numero % 2 == 0) {
+        return "Par";
+    }
+    return "Impar";
+}
+
+// ALLAN VALLADARES - EJ 15
+string clasificarNumero(double numero) {
+    if (numero > 0) return "Positivo";
+    if (numero < 0) return "Negativo";
+    return "Cero";
+}
+
 // FREDY ORELLANA - EJ 16
 double sumarElementosArreglo(const double arreglo[], int t) {
     double suma = 0;
@@ -106,6 +137,16 @@ double sumarElementosArreglo(const double arreglo[], int t) {
         suma += arreglo[i];
     }
     return suma;
+}
+
+// ALLAN VALLADARES - EJ 17
+double promedioArreglo(const double arr[], int n) {
+    if (n <= 0) return 0.0;
+    double suma = 0.0;
+    for (int i = 0; i < n; i++) {
+        suma += arr[i];
+    }
+    return suma / n;
 }
 
 // DERECK AMADOR - EJ 18
@@ -178,6 +219,20 @@ int contarElem(const ArregloEnteros& arreglo, int buscado) {
         contador += aporteSiCoincide(arreglo.datos[i], buscado);
     }
     return contador;
+}
+
+// ALLAN VALLADARES - EJ 23
+vector<vector<double>> sumarMatrices(const vector<vector<double>>& A, const vector<vector<double>>& B) {
+    int filas = A.size();
+    int cols = filas > 0 ? A[0].size() : 0;
+    vector<vector<double>> resultado(filas, vector<double>(cols, 0.0));
+
+    for (int i = 0; i < filas; i++) {
+        for (int j = 0; j < cols; j++) {
+            resultado[i][j] = A[i][j] + B[i][j];
+        }
+    }
+    return resultado;
 }
 
 // FREDY ORELLANA - EJ 24
@@ -325,6 +380,19 @@ void ordenarFila(int matriz[][COLUMNAS_4], int filaObj, int orden) {
     }
 }
 
+// ALLAN VALLADARES - EJ 31
+void ordenarBurbuja(int arr[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (arr[j] > arr[j + 1]) {
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+}
+
 // LESTER RODAS - EJ 32
 void ordenarDescendenteBurbuja(int arr[], int n) {
     for (int i = 0; i < n - 1; i++) {
@@ -334,6 +402,23 @@ void ordenarDescendenteBurbuja(int arr[], int n) {
                 arr[j] = arr[j + 1];
                 arr[j + 1] = temp;
             }
+        }
+    }
+}
+
+// ALLAN VALLADARES - EJ 33
+void ordenarSeleccion(int arr[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        int indiceMin = i;
+        for (int j = i + 1; j < n; j++) {
+            if (arr[j] < arr[indiceMin]) {
+                indiceMin = j;
+            }
+        }
+        if (indiceMin != i) {
+            int temp = arr[i];
+            arr[i] = arr[indiceMin];
+            arr[indiceMin] = temp;
         }
     }
 }
@@ -371,6 +456,19 @@ void ordenarDesc(int arreglo[], int tam) {
     }
 }
 
+// ALLAN VALLADARES - EJ 35
+void ordenarInsercion(int arr[], int n) {
+    for (int i = 1; i < n; i++) {
+        int clave = arr[i];
+        int j = i - 1;
+        while (j >= 0 && arr[j] > clave) {
+            arr[j + 1] = arr[j];
+            j--;
+        }
+        arr[j + 1] = clave;
+    }
+}
+
 // LESTER RODAS - EJ 36
 void ordenarDescendenteInsercion(int arr[], int n) {
     for (int i = 1; i < n; i++) {
@@ -382,6 +480,23 @@ void ordenarDescendenteInsercion(int arr[], int n) {
         }
         arr[j + 1] = key;
     }
+}
+
+// ALLAN VALLADARES - EJ 37
+int busquedaBinaria(const int arr[], int n, int objetivo) {
+    int izquierda = 0;
+    int derecha = n - 1;
+
+    while (izquierda <= derecha) {
+        int medio = izquierda + (derecha - izquierda) / 2;
+        if (arr[medio] == objetivo) return medio;
+        if (arr[medio] < objetivo) {
+            izquierda = medio + 1;
+        } else {
+            derecha = medio - 1;
+        }
+    }
+    return -1;
 }
 
 // FREDY ORELLANA - EJ 38
@@ -494,6 +609,17 @@ int contarConsonantes(const char cad[]) {
     return contador;
 }
 
+// ALLAN VALLADARES - EJ 43
+string eliminarEspacios(const string& texto) {
+    string resultado = "";
+    for (char c : texto) {
+        if (c != ' ') {
+            resultado += c;
+        }
+    }
+    return resultado;
+}
+
 // LESTER RODAS - EJ 44
 void reemplazarSubcadena(string &cadena, const string &subcadena, const string &nuevaSubcadena) {
     if (subcadena.empty()) {
@@ -523,6 +649,13 @@ void mostrarEstudiante(const Estudiante & est) {
     cout << "Carrera:  " << est.carrera << endl;
     cout << "Promedio: " << est.promedio << endl;
 }
+
+// ALLAN VALLADARES - EJ 47
+struct EstudianteAllan47 {
+    string nombre;
+    string cuenta;
+    double promedio;
+};
 
 // FREDY ORELLANA - EJ 48
 void imprimirEstudiante(char nombre[], int edad, char carrera[], double promedio) {
@@ -560,6 +693,12 @@ int mejorEstudiante(char nombres[][60], double promedios[], int n) {
     }
     return indiceMayor;
 }
+
+// ALLAN VALLADARES - EJ 51
+struct Punto2D {
+    double x;
+    double y;
+};
 
 // LESTER RODAS - EJ 52
 double calcularDistancia(double x1, double y1, double x2, double y2) {
@@ -621,6 +760,12 @@ int libroFunc(const Biblioteca& biblioteca, const char libroBuscado[]) {
     }
     return -1;
 }
+
+// ALLAN VALLADARES - EJ 57
+struct FraccionAllan57 {
+    int numerador;
+    int denominador;
+};
 
 // DERECK AMADOR - EJ 58
 struct Fraccion {
@@ -695,6 +840,40 @@ void multiplicarFracciones(int num1, int den1, int num2, int den2, int &resNum, 
         resNum = resNum / divisor;
         resDen = resDen / divisor;
     }
+}
+
+// ALLAN VALLADARES - EJ 60
+struct FraccionAllan60 {
+    int numerador;
+    int denominador;
+};
+
+int calcularMCD60(int a, int b) {
+    a = abs(a);
+    b = abs(b);
+    while (b != 0) {
+        int temp = b;
+        b = a % b;
+        a = temp;
+    }
+    return a;
+}
+
+FraccionAllan60 simplificarFraccion60(FraccionAllan60 f) {
+    if (f.denominador == 0) return f;
+    if (f.numerador == 0) {
+        f.denominador = 1;
+        return f;
+    }
+    int mcd = calcularMCD60(f.numerador, f.denominador);
+    f.numerador /= mcd;
+    f.denominador /= mcd;
+
+    if (f.denominador < 0) {
+        f.numerador = -f.numerador;
+        f.denominador = -f.denominador;
+    }
+    return f;
 }
 
 // DERECK AMADOR - EJ 61
@@ -869,6 +1048,11 @@ int pop(int pila[], int &tope, int &error) {
     return valor;
 }
 
+// ALLAN VALLADARES - EJ 64
+bool pilaEstaVacia(const stack<int>& pila) {
+    return pila.empty();
+}
+
 // LESTER RODAS - EJ 65
 struct PilaLester65
 {
@@ -966,6 +1150,61 @@ bool expresionBalanc(const char expresion[]) {
         i++;
     }
     return pilaVacia(p);
+}
+
+// ALLAN VALLADARES - EJ 67
+int precedencia(char op) {
+    if (op == '^') return 3;
+    if (op == '*' || op == '/') return 2;
+    if (op == '+' || op == '-') return 1;
+    return 0;
+}
+
+bool esOperador(char c) {
+    return c == '+' || c == '-' || c == '*' || c == '/' || c == '^';
+}
+
+string infijoAPostfijo(const string& infijo) {
+    stack<char> pila;
+    string postfijo = "";
+
+    for (char c : infijo) {
+        if (isspace(c)) continue;
+
+        if (isalnum(c)) {
+            postfijo += c;
+            postfijo += ' ';
+        } else if (c == '(') {
+            pila.push(c);
+        } else if (c == ')') {
+            while (!pila.empty() && pila.top() != '(') {
+                postfijo += pila.top();
+                postfijo += ' ';
+                pila.pop();
+            }
+            if (!pila.empty()) pila.pop();
+        } else if (esOperador(c)) {
+            while (!pila.empty() && pila.top() != '(' &&
+                   (precedencia(pila.top()) > precedencia(c) ||
+                   (precedencia(pila.top()) == precedencia(c) && c != '^'))) {
+                postfijo += pila.top();
+                postfijo += ' ';
+                pila.pop();
+            }
+            pila.push(c);
+        }
+    }
+
+    while (!pila.empty()) {
+        postfijo += pila.top();
+        postfijo += ' ';
+        pila.pop();
+    }
+
+    if (!postfijo.empty() && postfijo.back() == ' ') {
+        postfijo.pop_back();
+    }
+    return postfijo;
 }
 
 // FREDY ORELLANA - EJ 68
@@ -1241,6 +1480,11 @@ void mostrarMenuCola() {
                 break;
         }
     } while (opcion != 0);
+}
+
+// ALLAN VALLADARES - EJ 71
+bool colaEstaVacia(const queue<int>& cola) {
+    return cola.empty();
 }
 
 // FREDY ORELLANA - EJ 72

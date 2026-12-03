@@ -4,8 +4,8 @@
 #include "../include/operaciones.h"
 using namespace std;
 
-const int MAX_EJERCICIOS = 75;
-const int TOTAL_BLOQUES = 5;
+const int MAX_EJERCICIOS = 100;
+const int TOTAL_BLOQUES = 7;
 
 //STRUCT PARA EJECUCION DE LOS EJERCICIOS
 struct Ejercicio {
@@ -1337,13 +1337,556 @@ void ej75() {
     } while (opcion != 4);
 }
 
+// AUXILIARES DE LIMPIEZA DE MEMORIA DINAMICA (BLOQUE 6)
+void liberarArbolBinario(NodoArbol*& nodo) {
+    if (nodo == nullptr) {
+        return;
+    }
+    liberarArbolBinario(nodo->izquierdo);
+    liberarArbolBinario(nodo->derecho);
+    delete nodo;
+    nodo = nullptr;
+}
+
+void liberarABB(NodoABB*& nodo) {
+    if (nodo == nullptr) {
+        return;
+    }
+    liberarABB(nodo->izquierdo);
+    liberarABB(nodo->derecho);
+    delete nodo;
+    nodo = nullptr;
+}
+
+// EJ 76
+void ej76() {
+    cout << "\nEjercicio 76 - Definicion de struct NodoArbol (Bloque 6)." << endl;
+    cout << "Nota: Define la estructura base del nodo para arboles binarios;" << endl;
+    cout << "no requiere entrada de usuario ni salida propia obligatoria." << endl;
+
+    NodoArbol* raiz = new (nothrow) NodoArbol{10, nullptr, nullptr};
+    NodoArbol* hijoIzq = new (nothrow) NodoArbol{5, nullptr, nullptr};
+    NodoArbol* hijoDer = new (nothrow) NodoArbol{15, nullptr, nullptr};
+
+    if (raiz == nullptr || hijoIzq == nullptr || hijoDer == nullptr) {
+        delete raiz;
+        delete hijoIzq;
+        delete hijoDer;
+        cout << "Error: No se pudo asignar memoria para los nodos de prueba." << endl;
+        return;
+    }
+
+    raiz->izquierdo = hijoIzq;
+    raiz->derecho = hijoDer;
+
+    cout << "Prueba de creacion de nodos:" << endl;
+    cout << "  Raiz: " << raiz->dato
+         << " | Izquierdo: " << raiz->izquierdo->dato
+         << " | Derecho: " << raiz->derecho->dato << endl;
+
+    liberarArbolBinario(raiz);
+}
+
+// EJ 77
+void ej77() {
+    cout << "\nEjercicio 77 - Insertar nodo en arbol binario general (por niveles)." << endl;
+    NodoArbol* raiz = nullptr;
+
+    int cantidad = leerEnteroValidadoRango("Cuantos nodos desea insertar? (1 - 30): ", 1, 30);
+    for (int i = 0; i < cantidad; i++) {
+        cout << "Valor del nodo #" << (i + 1) << ": ";
+        int valor = leerEnteroValidado("");
+        if (!insertarNodoArbol(raiz, valor)) {
+            cout << "Error: Memoria insuficiente al insertar " << valor << "." << endl;
+            liberarArbolBinario(raiz);
+            return;
+        }
+    }
+
+    cout << "Comprobacion mediante recorrido preorden del arbol resultante:" << endl;
+    recorrerPreorden(raiz);
+    liberarArbolBinario(raiz);
+}
+
+// EJ 78
+void ej78() {
+    cout << "\nEjercicio 78 - Recorrido en Preorden (Raiz - Izquierda - Derecha)." << endl;
+    NodoArbol* vacio = nullptr;
+    cout << "1) Arbol vacio: ";
+    recorrerPreorden(vacio);
+
+    NodoArbol* raiz = nullptr;
+    const int vals[] = {10, 5, 15, 2, 7, 20};
+    for (int v : vals) {
+        if (!insertarNodoArbol(raiz, v)) {
+            liberarArbolBinario(raiz);
+            return;
+        }
+    }
+    cout << "2) Arbol construido [10, 5, 15, 2, 7, 20]:" << endl;
+    recorrerPreorden(raiz);
+    liberarArbolBinario(raiz);
+}
+
+// EJ 79
+void ej79() {
+    cout << "\nEjercicio 79 - Recorrido en Inorden (Izquierda - Raiz - Derecha)." << endl;
+    NodoArbol* vacio = nullptr;
+    cout << "1) Arbol vacio: ";
+    recorrerInorden(vacio);
+
+    NodoArbol* raiz = nullptr;
+    const int vals[] = {10, 5, 15, 2, 7, 20};
+    for (int v : vals) {
+        if (!insertarNodoArbol(raiz, v)) {
+            liberarArbolBinario(raiz);
+            return;
+        }
+    }
+    cout << "2) Arbol construido [10, 5, 15, 2, 7, 20]:" << endl;
+    recorrerInorden(raiz);
+    liberarArbolBinario(raiz);
+}
+
+// EJ 80
+void ej80() {
+    cout << "\nEjercicio 80 - Recorrido en Postorden (Izquierda - Derecha - Raiz)." << endl;
+    NodoArbol* vacio = nullptr;
+    cout << "1) Arbol vacio: ";
+    recorrerPostorden(vacio);
+
+    NodoArbol* raiz = nullptr;
+    const int vals[] = {10, 5, 15, 2, 7, 20};
+    for (int v : vals) {
+        if (!insertarNodoArbol(raiz, v)) {
+            liberarArbolBinario(raiz);
+            return;
+        }
+    }
+    cout << "2) Arbol construido [10, 5, 15, 2, 7, 20]:" << endl;
+    recorrerPostorden(raiz);
+    liberarArbolBinario(raiz);
+}
+
+// EJ 81
+void ej81() {
+    cout << "\nEjercicio 81 - Buscar valor en arbol binario general." << endl;
+    NodoArbol* vacio = nullptr;
+    cout << "1) Busqueda en arbol vacio (valor 10): "
+         << (buscarEnArbolBinario(vacio, 10) ? "Encontrado" : "No encontrado") << endl;
+
+    NodoArbol* raiz = nullptr;
+    const int vals[] = {25, 8, 42, 19, 3, 99};
+    for (int v : vals) {
+        if (!insertarNodoArbol(raiz, v)) {
+            liberarArbolBinario(raiz);
+            return;
+        }
+    }
+
+    cout << "2) Arbol cargado (sin orden ABB): [25, 8, 42, 19, 3, 99]" << endl;
+    int buscado = leerEnteroValidado("Ingrese el valor entero a buscar: ");
+    cout << "Resultado: " << (buscarEnArbolBinario(raiz, buscado) ? "Encontrado" : "No encontrado") << endl;
+    liberarArbolBinario(raiz);
+}
+
+// EJ 82
+void ej82() {
+    cout << "\nEjercicio 82 - Contar total de nodos de un arbol binario." << endl;
+    NodoArbol* vacio = nullptr;
+    cout << "1) Total de nodos en arbol vacio: " << contarNodosArbol(vacio) << endl;
+
+    NodoArbol* raiz = nullptr;
+    const int vals[] = {12, 4, 18, 9, 21, 7, 30};
+    for (int v : vals) {
+        if (!insertarNodoArbol(raiz, v)) {
+            liberarArbolBinario(raiz);
+            return;
+        }
+    }
+    cout << "2) Arbol cargado con 7 elementos [12, 4, 18, 9, 21, 7, 30]:" << endl;
+    cout << "   Total de nodos contados recursivamente: " << contarNodosArbol(raiz) << endl;
+    liberarArbolBinario(raiz);
+}
+
+// EJ 83
+void ej83() {
+    cout << "\nEjercicio 83 - Implementar ABB con insercion ordenada." << endl;
+    cout << "Politica de duplicados: se rechazan valores repetidos para preservar claves unicas." << endl;
+    NodoABB* raiz = nullptr;
+
+    int cantidad = leerEnteroValidadoRango("Cuantos valores desea insertar en el ABB? (1 - 30): ", 1, 30);
+    for (int i = 0; i < cantidad; i++) {
+        cout << "Valor #" << (i + 1) << ": ";
+        int val = leerEnteroValidado("");
+        if (insertarABB(raiz, val)) {
+            cout << "  -> " << val << " insertado correctamente en el ABB." << endl;
+        } else {
+            cout << "  -> " << val << " rechazado (valor duplicado en el ABB)." << endl;
+        }
+    }
+
+    recorrerInordenABB(raiz);
+    liberarABB(raiz);
+}
+
+// EJ 84
+void ej84() {
+    cout << "\nEjercicio 84 - Funcion de insercion en ABB respetando orden." << endl;
+    NodoABB* raiz = nullptr;
+    const int iniciales[] = {50, 30, 70, 20, 40, 60, 80};
+    for (int v : iniciales) {
+        insertarNodoABBOrdenado(raiz, v);
+    }
+
+    cout << "ABB inicial: ";
+    recorrerInordenABB(raiz);
+
+    int nuevoValor = leerEnteroValidado("Ingrese un valor entero a insertar en el ABB: ");
+    if (insertarNodoABBOrdenado(raiz, nuevoValor)) {
+        cout << "Insercion exitosa del valor " << nuevoValor << "." << endl;
+    } else {
+        cout << "El valor " << nuevoValor << " ya existia en el ABB (duplicado rechazado)." << endl;
+    }
+
+    cout << "ABB actualizado: ";
+    recorrerInordenABB(raiz);
+    liberarABB(raiz);
+}
+
+// EJ 85
+void ej85() {
+    cout << "\nEjercicio 85 - Busqueda eficiente en ABB aprovechando orden." << endl;
+    NodoABB* vacio = nullptr;
+    cout << "1) Busqueda en ABB vacio (valor 50): "
+         << (buscarEnABB(vacio, 50) ? "Encontrado" : "No encontrado") << endl;
+
+    NodoABB* raiz = nullptr;
+    const int valores[] = {50, 30, 70, 20, 40, 60, 80};
+    for (int v : valores) {
+        insertarABB(raiz, v);
+    }
+
+    cout << "2) ABB cargado: ";
+    recorrerInordenABB(raiz);
+
+    int buscado = leerEnteroValidado("Ingrese el valor entero a buscar en el ABB: ");
+    cout << "Resultado: " << (buscarEnABB(raiz, buscado) ? "Encontrado" : "No encontrado") << endl;
+    liberarABB(raiz);
+}
+
+// EJ 86
+void ej86() {
+    cout << "\nEjercicio 86 - Eliminar nodo de ABB manteniendo propiedad de orden." << endl;
+    NodoABB* vacio = nullptr;
+    cout << "1) Intento de eliminar en ABB vacio: "
+         << (eliminarNodoABB(vacio, 10) ? "Eliminado" : "No eliminado (arbol vacio)") << endl;
+
+    NodoABB* raiz = nullptr;
+    // Arbol con hoja (20), un hijo (60 -> 65), dos hijos (30 y 50)
+    const int valores[] = {50, 30, 70, 20, 40, 60, 80, 65};
+    for (int v : valores) {
+        insertarABB(raiz, v);
+    }
+
+    cout << "2) ABB inicial: ";
+    recorrerInordenABB(raiz);
+
+    int eliminarVal = leerEnteroValidado("Ingrese el valor entero a eliminar del ABB: ");
+    if (eliminarNodoABB(raiz, eliminarVal)) {
+        cout << "Nodo " << eliminarVal << " eliminado y enlaces reorganizados correctamente." << endl;
+    } else {
+        cout << "El valor " << eliminarVal << " no se encuentra en el ABB." << endl;
+    }
+
+    cout << "ABB resultante: ";
+    recorrerInordenABB(raiz);
+    liberarABB(raiz);
+}
+
+// EJ 87
+void ej87() {
+    cout << "\nEjercicio 87 - Media aritmetica de un conjunto numerico." << endl;
+    int n = leerEnteroValidadoRango("Ingrese la cantidad de elementos (1 - 100): ", 1, 100);
+    double datos[100];
+    for (int i = 0; i < n; i++) {
+        cout << "Dato [" << (i + 1) << "]: ";
+        datos[i] = leerDoubleValidado("");
+    }
+    double media = calcularMediaAritmetica(datos, n);
+    cout << "Media aritmetica: " << media << endl;
+}
+
+// EJ 88
+void ej88() {
+    cout << "\nEjercicio 88 - Ordenar conjunto y calcular mediana." << endl;
+    int n = leerEnteroValidadoRango("Ingrese la cantidad de elementos (1 - 100): ", 1, 100);
+    double datos[100];
+    for (int i = 0; i < n; i++) {
+        cout << "Dato [" << (i + 1) << "]: ";
+        datos[i] = leerDoubleValidado("");
+    }
+    double mediana = calcularMediana(datos, n);
+    cout << "Conjunto ordenado: ";
+    for (int i = 0; i < n; i++) {
+        cout << datos[i] << " ";
+    }
+    cout << endl;
+    cout << "Mediana: " << mediana << endl;
+}
+
+// EJ 89
+void ej89() {
+    cout << "\nEjercicio 89 - Identificar moda (valor mas frecuente) en conjunto numerico." << endl;
+    int n = leerEnteroValidadoRango("Ingrese la cantidad de elementos (1 - 100): ", 1, 100);
+    double datos[100];
+    for (int i = 0; i < n; i++) {
+        cout << "Dato [" << (i + 1) << "]: ";
+        datos[i] = leerDoubleValidado("");
+    }
+
+    ResultadoModa res = calcularModaNumerica(datos, n);
+    if (!res.conjuntoValido) {
+        cout << "Conjunto vacio o invalido." << endl;
+    } else if (res.tieneModaUnica) {
+        cout << "Moda unica: " << res.valorModa
+             << " (frecuencia: " << res.frecuenciaMaxima << ")" << endl;
+    } else if (res.todosIguales) {
+        cout << "No existe moda unica: todos los valores aparecen con la misma frecuencia ("
+             << res.frecuenciaMaxima << ")." << endl;
+    } else {
+        cout << "No existe moda unica: hay empate entre " << res.cantidadEmpatados
+             << " valores con frecuencia maxima de " << res.frecuenciaMaxima << "." << endl;
+    }
+}
+
+// EJ 90
+void ej90() {
+    cout << "\nEjercicio 90 - Desviacion estandar poblacional." << endl;
+    int n = leerEnteroValidadoRango("Ingrese la cantidad de elementos (1 - 100): ", 1, 100);
+    double datos[100];
+    for (int i = 0; i < n; i++) {
+        cout << "Dato [" << (i + 1) << "]: ";
+        datos[i] = leerDoubleValidado("");
+    }
+    double desv = calcularDesviacionEstandar(datos, n);
+    cout << "Desviacion estandar poblacional: " << desv << endl;
+}
+
+// EJ 91
+void ej91() {
+    cout << "\nEjercicio 91 - Covarianza poblacional entre dos conjuntos." << endl;
+    int nx = leerEnteroValidadoRango("Cantidad de elementos del conjunto X (1 - 100): ", 1, 100);
+    int ny = leerEnteroValidadoRango("Cantidad de elementos del conjunto Y (1 - 100): ", 1, 100);
+
+    if (nx != ny) {
+        cout << "Aviso: Tamanos incompatibles (" << nx << " vs " << ny
+             << "). Ambos conjuntos deben tener igual tamano." << endl;
+        return;
+    }
+
+    double x[100], y[100];
+    for (int i = 0; i < nx; i++) {
+        cout << "X[" << (i + 1) << "]: ";
+        x[i] = leerDoubleValidado("");
+    }
+    for (int i = 0; i < ny; i++) {
+        cout << "Y[" << (i + 1) << "]: ";
+        y[i] = leerDoubleValidado("");
+    }
+
+    double cov = 0.0;
+    if (calcularCovarianzaPoblacional(x, nx, y, ny, cov)) {
+        cout << "Covarianza poblacional: " << cov << endl;
+    } else {
+        cout << "No se pudo calcular la covarianza por tamanos incompatibles o vacios." << endl;
+    }
+}
+
+// EJ 92
+void ej92() {
+    cout << "\nEjercicio 92 - Coeficiente de correlacion de Pearson (r)." << endl;
+    int nx = leerEnteroValidadoRango("Cantidad de elementos del conjunto X (1 - 100): ", 1, 100);
+    int ny = leerEnteroValidadoRango("Cantidad de elementos del conjunto Y (1 - 100): ", 1, 100);
+
+    if (nx != ny) {
+        cout << "Aviso: Tamanos incompatibles (" << nx << " vs " << ny << ")." << endl;
+        return;
+    }
+
+    double x[100], y[100];
+    for (int i = 0; i < nx; i++) {
+        cout << "X[" << (i + 1) << "]: ";
+        x[i] = leerDoubleValidado("");
+    }
+    for (int i = 0; i < ny; i++) {
+        cout << "Y[" << (i + 1) << "]: ";
+        y[i] = leerDoubleValidado("");
+    }
+
+    double r = 0.0;
+    if (calcularCoeficientePearson(x, nx, y, ny, r)) {
+        cout << "Coeficiente de correlacion de Pearson (r): " << r << endl;
+    } else {
+        cout << "No calculable: uno o ambos conjuntos tienen desviacion estandar igual a cero." << endl;
+    }
+}
+
+// EJ 93
+void ej93() {
+    cout << "\nEjercicio 93 - Encontrar maximo y minimo de conjunto numerico." << endl;
+    int n = leerEnteroValidadoRango("Ingrese la cantidad de elementos (1 - 100): ", 1, 100);
+    double datos[100];
+    for (int i = 0; i < n; i++) {
+        cout << "Dato [" << (i + 1) << "]: ";
+        datos[i] = leerDoubleValidado("");
+    }
+
+    double maximo = 0.0, minimo = 0.0;
+    if (encontrarMaximoMinimo(datos, n, maximo, minimo)) {
+        cout << "Valor maximo: " << maximo << endl;
+        cout << "Valor minimo: " << minimo << endl;
+    } else {
+        cout << "Conjunto vacio." << endl;
+    }
+}
+
+// EJ 94
+void ej94() {
+    cout << "\nEjercicio 94 - Calcular cuartiles Q1, Q2 y Q3." << endl;
+    cout << "Metodo: ordenamiento ascendente y mitades exclusivas (excluye Q2 si n es impar; requiere n >= 4)." << endl;
+    int n = leerEnteroValidadoRango("Ingrese la cantidad de elementos (1 - 100): ", 1, 100);
+    double datos[100];
+    for (int i = 0; i < n; i++) {
+        cout << "Dato [" << (i + 1) << "]: ";
+        datos[i] = leerDoubleValidado("");
+    }
+
+    double q1 = 0.0, q2 = 0.0, q3 = 0.0;
+    if (calcularCuartiles(datos, n, q1, q2, q3)) {
+        cout << "Conjunto ordenado: ";
+        for (int i = 0; i < n; i++) {
+            cout << datos[i] << " ";
+        }
+        cout << endl;
+        cout << "Q1 (Primer cuartil) : " << q1 << endl;
+        cout << "Q2 (Segundo cuartil): " << q2 << endl;
+        cout << "Q3 (Tercer cuartil) : " << q3 << endl;
+    } else {
+        cout << "Tamano insuficiente: se requieren al menos 4 elementos para calcular Q1, Q2 y Q3." << endl;
+    }
+}
+
+// EJ 95
+void ej95() {
+    cout << "\nEjercicio 95 - Calcular Rango Intercuartilico (RIC = Q3 - Q1)." << endl;
+    int n = leerEnteroValidadoRango("Ingrese la cantidad de elementos (1 - 100): ", 1, 100);
+    double datos[100];
+    for (int i = 0; i < n; i++) {
+        cout << "Dato [" << (i + 1) << "]: ";
+        datos[i] = leerDoubleValidado("");
+    }
+
+    double ric = 0.0;
+    if (calcularRIC(datos, n, ric)) {
+        cout << "Rango intercuartilico (RIC = Q3 - Q1): " << ric << endl;
+    } else {
+        cout << "Conjunto vacio o tamano insuficiente (se requieren al menos 4 elementos)." << endl;
+    }
+}
+
+// EJ 96
+void ej96() {
+    cout << "\nEjercicio 96 - Contar frecuencia de cada caracter de una cadena." << endl;
+    cout << "Criterio: sensible a mayusculas/minusculas; contabiliza espacios; omite caracteres ausentes." << endl;
+    string cadena = leerStringNoVacio("Ingrese una cadena de texto: ");
+
+    int frecuencias[256] = {0};
+    contarFrecuenciaCaracteres(cadena, frecuencias);
+
+    bool reportado[256] = {false};
+    cout << "Frecuencia de caracteres presentes:" << endl;
+    for (size_t i = 0; i < cadena.size(); i++) {
+        unsigned char idx = static_cast<unsigned char>(cadena[i]);
+        if (!reportado[idx] && frecuencias[idx] > 0) {
+            reportado[idx] = true;
+            if (cadena[i] == ' ') {
+                cout << "  '[espacio]' -> " << frecuencias[idx] << endl;
+            } else {
+                cout << "  '" << cadena[i] << "' -> " << frecuencias[idx] << endl;
+            }
+        }
+    }
+}
+
+// EJ 97
+void ej97() {
+    cout << "\nEjercicio 97 - Validacion basica de correo electronico." << endl;
+    cout << "Nota: valida estructura basica (una @, parte local, dominio con punto y sin espacios; no RFC completo)." << endl;
+    string correo = leerStringNoVacio("Ingrese el correo electronico a validar: ");
+
+    if (validarCorreoBasico(correo)) {
+        cout << "Resultado: Correo VALIDO (cumple estructura basica)." << endl;
+    } else {
+        cout << "Resultado: Correo INVALIDO." << endl;
+    }
+}
+
+// EJ 98
+void ej98() {
+    cout << "\nEjercicio 98 - Validar telefono nacional (8 digitos: 12345678 o 1234-5678)." << endl;
+    string telefono = leerStringNoVacio("Ingrese el numero de telefono: ");
+
+    if (validarTelefonoNacional(telefono)) {
+        cout << "Resultado: Telefono VALIDO." << endl;
+    } else {
+        cout << "Resultado: Telefono INVALIDO (use 8 digitos: 12345678 o 1234-5678)." << endl;
+    }
+}
+
+// EJ 99
+void ej99() {
+    cout << "\nEjercicio 99 - Validar fecha (dia, mes y anio con regla de anio bisiesto)." << endl;
+    int dia = leerEnteroValidado("Ingrese el dia: ");
+    int mes = leerEnteroValidado("Ingrese el mes: ");
+    int anio = leerEnteroValidado("Ingrese el anio: ");
+
+    if (validarFecha(dia, mes, anio)) {
+        cout << "Resultado: La fecha " << dia << "/" << mes << "/" << anio << " es VALIDA." << endl;
+    } else {
+        cout << "Resultado: La fecha " << dia << "/" << mes << "/" << anio << " es INVALIDA." << endl;
+    }
+}
+
+// EJ 100
+void ej100() {
+    cout << "\nEjercicio 100 - Simular n lanzamientos de dado y frecuencias (1 - 6)." << endl;
+    int n = leerEnteroValidadoRango("Ingrese la cantidad de lanzamientos n (1 - 1000000): ", 1, 1000000);
+
+    int frecuencias[6] = {0};
+    if (!simularLanzamientosDado(n, frecuencias)) {
+        cout << "Cantidad invalida de lanzamientos." << endl;
+        return;
+    }
+
+    int sumaTotal = 0;
+    cout << "Frecuencias obtenidas en " << n << " lanzamientos:" << endl;
+    for (int cara = 0; cara < 6; cara++) {
+        cout << "  Cara " << (cara + 1) << ": " << frecuencias[cara] << endl;
+        sumaTotal += frecuencias[cara];
+    }
+    cout << "Suma verificada de frecuencias: " << sumaTotal << " (igual a n = " << n << ")" << endl;
+}
+
 //VALIDACIONES  DE LAS ESTADISTICAS
 int obtenerBloqueEjercicio(int numEjercicio) {
     if (numEjercicio <= 15) return 1;
     if (numEjercicio <= 30) return 2;
     if (numEjercicio <= 45) return 3;
     if (numEjercicio <= 60) return 4;
-    return 5;
+    if (numEjercicio <= 75) return 5;
+    if (numEjercicio <= 90) return 6;
+    return 7;
 }
 
 void inicializarEstadisticas(EstadisticasPrograma& stats) {
@@ -1455,7 +1998,7 @@ bool ejecutarConRepeticion(ContextoSesion& sesion, int numEjercicio) {
 //PRINCIPAL
 void mostrarMenuPrincipal() {
     cout << "   PROYECTO GRUPO N.2 - ESTRUCTURA DE DATOS" << endl;
-    cout << "  1. Ejecutar ejercicio (1-75)" << endl;
+    cout << "  1. Ejecutar ejercicio (1-100)" << endl;
     cout << "  2. Estadisticas de ejecucion" << endl;
     cout << "  0. Salir del programa" << endl;
 }
@@ -1551,7 +2094,32 @@ int main() {
         {71, ej71},
         {72, ej72},
         {74, ej74},
-        {75, ej75}
+        {75, ej75},
+        {76, ej76},
+        {77, ej77},
+        {78, ej78},
+        {79, ej79},
+        {80, ej80},
+        {81, ej81},
+        {82, ej82},
+        {83, ej83},
+        {84, ej84},
+        {85, ej85},
+        {86, ej86},
+        {87, ej87},
+        {88, ej88},
+        {89, ej89},
+        {90, ej90},
+        {91, ej91},
+        {92, ej92},
+        {93, ej93},
+        {94, ej94},
+        {95, ej95},
+        {96, ej96},
+        {97, ej97},
+        {98, ej98},
+        {99, ej99},
+        {100, ej100}
     };
     const int total = sizeof(ejercicios) / sizeof(ejercicios[0]);
 

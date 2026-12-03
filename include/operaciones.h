@@ -6,6 +6,8 @@
 #include <stack>
 #include <queue>
 #include <cctype>
+#include <random>
+#include <chrono>
 using namespace std;
 
 // LESTER RODAS - EJ 01
@@ -1540,4 +1542,638 @@ void mostrarColaCircular75(const int cola[], int frente, int cantidad) {
         }
         cout << endl;
     }
+}
+
+// ============================================================================
+// BLOQUE 6 - ARBOLES BINARIOS, ABB Y ESTADISTICA DESCRIPTIVA (EJERCICIOS 76 - 90)
+// ============================================================================
+
+// LESTER RODAS - EJ 76
+struct NodoArbol {
+    int dato = 0;
+    NodoArbol* izquierdo = nullptr;
+    NodoArbol* derecho = nullptr;
+};
+
+// ALLAN VALLADARES - EJ 77
+bool insertarNodoArbol(NodoArbol*& raiz, int valor) {
+    NodoArbol* nuevo = new (nothrow) NodoArbol{valor, nullptr, nullptr};
+    if (nuevo == nullptr) {
+        return false;
+    }
+
+    if (raiz == nullptr) {
+        raiz = nuevo;
+        return true;
+    }
+
+    queue<NodoArbol*> cola;
+    cola.push(raiz);
+
+    while (!cola.empty()) {
+        NodoArbol* actual = cola.front();
+        cola.pop();
+
+        if (actual->izquierdo == nullptr) {
+            actual->izquierdo = nuevo;
+            return true;
+        } else {
+            cola.push(actual->izquierdo);
+        }
+
+        if (actual->derecho == nullptr) {
+            actual->derecho = nuevo;
+            return true;
+        } else {
+            cola.push(actual->derecho);
+        }
+    }
+
+    delete nuevo;
+    return false;
+}
+
+// DERECK AMADOR - EJ 78
+void recorrerPreordenNodos(const NodoArbol* nodo) {
+    if (nodo == nullptr) {
+        return;
+    }
+    cout << nodo->dato << " ";
+    recorrerPreordenNodos(nodo->izquierdo);
+    recorrerPreordenNodos(nodo->derecho);
+}
+
+void recorrerPreorden(const NodoArbol* raiz) {
+    if (raiz == nullptr) {
+        cout << "El arbol esta vacio." << endl;
+        return;
+    }
+    cout << "Recorrido preorden (raiz - izquierda - derecha): ";
+    recorrerPreordenNodos(raiz);
+    cout << endl;
+}
+
+// ALLAN VALLADARES - EJ 79
+void recorrerInordenNodos(const NodoArbol* nodo) {
+    if (nodo == nullptr) {
+        return;
+    }
+    recorrerInordenNodos(nodo->izquierdo);
+    cout << nodo->dato << " ";
+    recorrerInordenNodos(nodo->derecho);
+}
+
+void recorrerInorden(const NodoArbol* raiz) {
+    if (raiz == nullptr) {
+        cout << "El arbol esta vacio." << endl;
+        return;
+    }
+    cout << "Recorrido inorden (izquierda - raiz - derecha): ";
+    recorrerInordenNodos(raiz);
+    cout << endl;
+}
+
+// FREDY ORELLANA - EJ 80
+void recorrerPostordenNodos(const NodoArbol* nodo) {
+    if (nodo == nullptr) {
+        return;
+    }
+    recorrerPostordenNodos(nodo->izquierdo);
+    recorrerPostordenNodos(nodo->derecho);
+    cout << nodo->dato << " ";
+}
+
+void recorrerPostorden(const NodoArbol* raiz) {
+    if (raiz == nullptr) {
+        cout << "El arbol esta vacio." << endl;
+        return;
+    }
+    cout << "Recorrido postorden (izquierda - derecha - raiz): ";
+    recorrerPostordenNodos(raiz);
+    cout << endl;
+}
+
+// LESTER RODAS - EJ 81
+bool buscarEnArbolBinario(const NodoArbol* raiz, int valor) {
+    if (raiz == nullptr) {
+        return false;
+    }
+    if (raiz->dato == valor) {
+        return true;
+    }
+    return buscarEnArbolBinario(raiz->izquierdo, valor) ||
+           buscarEnArbolBinario(raiz->derecho, valor);
+}
+
+// DERECK AMADOR - EJ 82
+int contarNodosArbol(const NodoArbol* raiz) {
+    if (raiz == nullptr) {
+        return 0;
+    }
+    return 1 + contarNodosArbol(raiz->izquierdo) + contarNodosArbol(raiz->derecho);
+}
+
+// ALLAN VALLADARES - EJ 83
+// Politica de duplicados en ABB: se rechazan valores repetidos (retorna false)
+// para mantener claves estrictamente unicas (menores a izquierda, mayores a derecha).
+struct NodoABB {
+    int dato = 0;
+    NodoABB* izquierdo = nullptr;
+    NodoABB* derecho = nullptr;
+};
+
+bool insertarABB(NodoABB*& raiz, int valor) {
+    if (raiz == nullptr) {
+        NodoABB* nuevo = new (nothrow) NodoABB{valor, nullptr, nullptr};
+        if (nuevo == nullptr) {
+            return false;
+        }
+        raiz = nuevo;
+        return true;
+    }
+    if (valor < raiz->dato) {
+        return insertarABB(raiz->izquierdo, valor);
+    }
+    if (valor > raiz->dato) {
+        return insertarABB(raiz->derecho, valor);
+    }
+    return false;
+}
+
+void recorrerInordenABBNodos(const NodoABB* nodo) {
+    if (nodo == nullptr) {
+        return;
+    }
+    recorrerInordenABBNodos(nodo->izquierdo);
+    cout << nodo->dato << " ";
+    recorrerInordenABBNodos(nodo->derecho);
+}
+
+void recorrerInordenABB(const NodoABB* raiz) {
+    if (raiz == nullptr) {
+        cout << "El ABB esta vacio." << endl;
+        return;
+    }
+    cout << "Recorrido inorden ABB (verifica orden ascendente): ";
+    recorrerInordenABBNodos(raiz);
+    cout << endl;
+}
+
+// FREDY ORELLANA - EJ 84
+bool insertarNodoABBOrdenado(NodoABB*& raiz, int valor) {
+    NodoABB* nuevo = new (nothrow) NodoABB{valor, nullptr, nullptr};
+    if (nuevo == nullptr) {
+        return false;
+    }
+
+    if (raiz == nullptr) {
+        raiz = nuevo;
+        return true;
+    }
+
+    NodoABB* padre = nullptr;
+    NodoABB* actual = raiz;
+
+    while (actual != nullptr) {
+        padre = actual;
+        if (valor < actual->dato) {
+            actual = actual->izquierdo;
+        } else if (valor > actual->dato) {
+            actual = actual->derecho;
+        } else {
+            delete nuevo;
+            return false;
+        }
+    }
+
+    if (valor < padre->dato) {
+        padre->izquierdo = nuevo;
+    } else {
+        padre->derecho = nuevo;
+    }
+    return true;
+}
+
+// DERECK AMADOR - EJ 85
+bool buscarEnABB(const NodoABB* raiz, int valor) {
+    if (raiz == nullptr) {
+        return false;
+    }
+    if (valor == raiz->dato) {
+        return true;
+    }
+    if (valor < raiz->dato) {
+        return buscarEnABB(raiz->izquierdo, valor);
+    }
+    return buscarEnABB(raiz->derecho, valor);
+}
+
+// FREDY ORELLANA - EJ 86
+NodoABB* obtenerMinimoABB(NodoABB* nodo) {
+    NodoABB* actual = nodo;
+    while (actual != nullptr && actual->izquierdo != nullptr) {
+        actual = actual->izquierdo;
+    }
+    return actual;
+}
+
+bool eliminarNodoABB(NodoABB*& raiz, int valor) {
+    if (raiz == nullptr || !buscarEnABB(raiz, valor)) {
+        return false;
+    }
+
+    if (valor < raiz->dato) {
+        return eliminarNodoABB(raiz->izquierdo, valor);
+    }
+    if (valor > raiz->dato) {
+        return eliminarNodoABB(raiz->derecho, valor);
+    }
+
+    if (raiz->izquierdo == nullptr && raiz->derecho == nullptr) {
+        delete raiz;
+        raiz = nullptr;
+        return true;
+    }
+
+    if (raiz->izquierdo == nullptr) {
+        NodoABB* temp = raiz;
+        raiz = raiz->derecho;
+        delete temp;
+        return true;
+    }
+    if (raiz->derecho == nullptr) {
+        NodoABB* temp = raiz;
+        raiz = raiz->izquierdo;
+        delete temp;
+        return true;
+    }
+
+    NodoABB* sucesor = obtenerMinimoABB(raiz->derecho);
+    raiz->dato = sucesor->dato;
+    return eliminarNodoABB(raiz->derecho, sucesor->dato);
+}
+
+// ALLAN VALLADARES - EJ 87
+double calcularMediaAritmetica(const double datos[], int n) {
+    if (datos == nullptr || n <= 0) {
+        return 0.0;
+    }
+    double suma = 0.0;
+    for (int i = 0; i < n; i++) {
+        suma += datos[i];
+    }
+    return suma / n;
+}
+
+// LESTER RODAS - EJ 88
+void ordenarArregloAscendente88(double datos[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (datos[j] > datos[j + 1]) {
+                double temp = datos[j];
+                datos[j] = datos[j + 1];
+                datos[j + 1] = temp;
+            }
+        }
+    }
+}
+
+double calcularMediana(double datos[], int n) {
+    if (datos == nullptr || n <= 0) {
+        return 0.0;
+    }
+    ordenarArregloAscendente88(datos, n);
+    if (n % 2 != 0) {
+        return datos[n / 2];
+    }
+    return (datos[(n / 2) - 1] + datos[n / 2]) / 2.0;
+}
+
+// DERECK AMADOR - EJ 89
+struct ResultadoModa {
+    bool conjuntoValido = false;
+    bool tieneModaUnica = false;
+    bool todosIguales = false;
+    double valorModa = 0.0;
+    int frecuenciaMaxima = 0;
+    int cantidadEmpatados = 0;
+};
+
+ResultadoModa calcularModaNumerica(const double datos[], int n) {
+    ResultadoModa res;
+    if (datos == nullptr || n <= 0) {
+        return res;
+    }
+
+    res.conjuntoValido = true;
+    const int MAX_CAP = 200;
+    int limite = (n > MAX_CAP) ? MAX_CAP : n;
+    double distintos[MAX_CAP];
+    int frecuencias[MAX_CAP] = {0};
+    int totalDistintos = 0;
+
+    for (int i = 0; i < limite; i++) {
+        int pos = -1;
+        for (int j = 0; j < totalDistintos; j++) {
+            if (fabs(distintos[j] - datos[i]) < 1e-9) {
+                pos = j;
+                break;
+            }
+        }
+        if (pos == -1) {
+            distintos[totalDistintos] = datos[i];
+            frecuencias[totalDistintos] = 1;
+            totalDistintos++;
+        } else {
+            frecuencias[pos]++;
+        }
+    }
+
+    int maxFrec = 0;
+    for (int i = 0; i < totalDistintos; i++) {
+        if (frecuencias[i] > maxFrec) {
+            maxFrec = frecuencias[i];
+        }
+    }
+
+    int empatados = 0;
+    double candidato = 0.0;
+    for (int i = 0; i < totalDistintos; i++) {
+        if (frecuencias[i] == maxFrec) {
+            empatados++;
+            candidato = distintos[i];
+        }
+    }
+
+    res.frecuenciaMaxima = maxFrec;
+    res.cantidadEmpatados = empatados;
+
+    if (totalDistintos == 1) {
+        res.tieneModaUnica = true;
+        res.valorModa = candidato;
+    } else if (empatados == totalDistintos) {
+        res.todosIguales = true;
+        res.tieneModaUnica = false;
+    } else if (empatados == 1) {
+        res.tieneModaUnica = true;
+        res.valorModa = candidato;
+    } else {
+        res.tieneModaUnica = false;
+    }
+
+    return res;
+}
+
+// FREDY ORELLANA - EJ 90
+double calcularDesviacionEstandar(const double datos[], int n) {
+    if (datos == nullptr || n <= 0) {
+        return 0.0;
+    }
+    double media = calcularMediaAritmetica(datos, n);
+    double sumaCuadrados = 0.0;
+    for (int i = 0; i < n; i++) {
+        double diferencia = datos[i] - media;
+        sumaCuadrados += diferencia * diferencia;
+    }
+    double varianzaPoblacional = sumaCuadrados / n;
+    return sqrt(varianzaPoblacional);
+}
+
+// ============================================================================
+// BLOQUE 7 - CORRELACION, CUARTILES, VALIDACIONES Y SIMULACION (EJERCICIOS 91 - 100)
+// ============================================================================
+
+// ALLAN VALLADARES - EJ 91
+bool calcularCovarianzaPoblacional(const double x[], int nx, const double y[], int ny, double& covarianza) {
+    if (x == nullptr || y == nullptr || nx <= 0 || ny <= 0 || nx != ny) {
+        covarianza = 0.0;
+        return false;
+    }
+    double mediaX = calcularMediaAritmetica(x, nx);
+    double mediaY = calcularMediaAritmetica(y, ny);
+    double sumaProductos = 0.0;
+
+    for (int i = 0; i < nx; i++) {
+        sumaProductos += (x[i] - mediaX) * (y[i] - mediaY);
+    }
+    covarianza = sumaProductos / nx;
+    return true;
+}
+
+// LESTER RODAS - EJ 92
+bool calcularCoeficientePearson(const double x[], int nx, const double y[], int ny, double& r) {
+    double cov = 0.0;
+    if (!calcularCovarianzaPoblacional(x, nx, y, ny, cov)) {
+        r = 0.0;
+        return false;
+    }
+    double desvX = calcularDesviacionEstandar(x, nx);
+    double desvY = calcularDesviacionEstandar(y, ny);
+    if (fabs(desvX) < 1e-12 || fabs(desvY) < 1e-12) {
+        r = 0.0;
+        return false;
+    }
+    r = cov / (desvX * desvY);
+    if (r > 1.0) r = 1.0;
+    if (r < -1.0) r = -1.0;
+    return true;
+}
+
+// FREDY ORELLANA - EJ 93
+bool encontrarMaximoMinimo(const double datos[], int n, double& maximo, double& minimo) {
+    if (datos == nullptr || n <= 0) {
+        return false;
+    }
+    maximo = datos[0];
+    minimo = datos[0];
+    for (int i = 1; i < n; i++) {
+        if (datos[i] > maximo) {
+            maximo = datos[i];
+        }
+        if (datos[i] < minimo) {
+            minimo = datos[i];
+        }
+    }
+    return true;
+}
+
+// DERECK AMADOR - EJ 94
+bool calcularCuartiles(double datos[], int n, double& q1, double& q2, double& q3) {
+    if (datos == nullptr || n < 4) {
+        q1 = 0.0;
+        q2 = 0.0;
+        q3 = 0.0;
+        return false;
+    }
+
+    ordenarArregloAscendente88(datos, n);
+    q2 = calcularMediana(datos, n);
+
+    int mitadTam = n / 2;
+    int inicioSuperior = (n % 2 == 0) ? mitadTam : (mitadTam + 1);
+
+    q1 = calcularMediana(datos, mitadTam);
+    q3 = calcularMediana(datos + inicioSuperior, mitadTam);
+    return true;
+}
+
+// LESTER RODAS - EJ 95
+bool calcularRIC(double datos[], int n, double& ric) {
+    double q1 = 0.0, q2 = 0.0, q3 = 0.0;
+    if (!calcularCuartiles(datos, n, q1, q2, q3)) {
+        ric = 0.0;
+        return false;
+    }
+    ric = q3 - q1;
+    return true;
+}
+
+// ALLAN VALLADARES - EJ 96
+void contarFrecuenciaCaracteres(const string& cadena, int frecuencias[256]) {
+    for (int i = 0; i < 256; i++) {
+        frecuencias[i] = 0;
+    }
+    for (size_t i = 0; i < cadena.size(); i++) {
+        unsigned char idx = static_cast<unsigned char>(cadena[i]);
+        frecuencias[idx]++;
+    }
+}
+
+// FREDY ORELLANA - EJ 97
+bool validarCorreoBasico(const string& correo) {
+    if (correo.empty()) {
+        return false;
+    }
+
+    int conteoArroba = 0;
+    size_t posArroba = string::npos;
+
+    for (size_t i = 0; i < correo.size(); i++) {
+        unsigned char c = static_cast<unsigned char>(correo[i]);
+        if (isspace(c)) {
+            return false;
+        }
+        if (correo[i] == '@') {
+            conteoArroba++;
+            posArroba = i;
+        }
+    }
+
+    if (conteoArroba != 1 || posArroba == 0 || posArroba + 1 >= correo.size()) {
+        return false;
+    }
+
+    string local = correo.substr(0, posArroba);
+    string dominio = correo.substr(posArroba + 1);
+
+    if (local.front() == '.' || local.back() == '.') {
+        return false;
+    }
+    if (dominio.front() == '.' || dominio.back() == '.') {
+        return false;
+    }
+
+    size_t posPunto = dominio.find('.');
+    if (posPunto == string::npos) {
+        return false;
+    }
+
+    size_t inicio = 0;
+    int componentes = 0;
+    while (inicio <= dominio.size()) {
+        size_t sigPunto = dominio.find('.', inicio);
+        string etiqueta = (sigPunto == string::npos)
+                              ? dominio.substr(inicio)
+                              : dominio.substr(inicio, sigPunto - inicio);
+        if (etiqueta.empty()) {
+            return false;
+        }
+        componentes++;
+        if (sigPunto == string::npos) {
+            break;
+        }
+        inicio = sigPunto + 1;
+    }
+
+    return componentes >= 2;
+}
+
+// DERECK AMADOR - EJ 98
+bool validarTelefonoNacional(const string& telefono) {
+    if (telefono.size() == 8) {
+        for (size_t i = 0; i < 8; i++) {
+            if (!isdigit(static_cast<unsigned char>(telefono[i]))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    if (telefono.size() == 9) {
+        if (telefono[4] != '-') {
+            return false;
+        }
+        for (size_t i = 0; i < 9; i++) {
+            if (i == 4) {
+                continue;
+            }
+            if (!isdigit(static_cast<unsigned char>(telefono[i]))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    return false;
+}
+
+// LESTER RODAS - EJ 99
+bool esAnioBisiesto(int anio) {
+    return (anio % 4 == 0 && anio % 100 != 0) || (anio % 400 == 0);
+}
+
+int obtenerDiasMes(int mes, int anio) {
+    switch (mes) {
+        case 1: case 3: case 5: case 7: case 8: case 10: case 12:
+            return 31;
+        case 4: case 6: case 9: case 11:
+            return 30;
+        case 2:
+            return esAnioBisiesto(anio) ? 29 : 28;
+        default:
+            return 0;
+    }
+}
+
+bool validarFecha(int dia, int mes, int anio) {
+    if (anio < 1 || mes < 1 || mes > 12) {
+        return false;
+    }
+    int maxDias = obtenerDiasMes(mes, anio);
+    return (dia >= 1 && dia <= maxDias);
+}
+
+// DERECK AMADOR - EJ 100
+bool simularLanzamientosDado(int n, int frecuencias[6]) {
+    if (n <= 0 || frecuencias == nullptr) {
+        return false;
+    }
+
+    for (int i = 0; i < 6; i++) {
+        frecuencias[i] = 0;
+    }
+
+    random_device rd;
+    unsigned int semilla = rd() ^ static_cast<unsigned int>(
+        chrono::high_resolution_clock::now().time_since_epoch().count()
+    );
+    mt19937 generador(semilla);
+    uniform_int_distribution<int> distribucion(1, 6);
+
+    for (int i = 0; i < n; i++) {
+        int cara = distribucion(generador);
+        frecuencias[cara - 1]++;
+    }
+
+    return true;
 }
